@@ -1,0 +1,151 @@
+{
+  "type": "object",
+  "name": "Order",
+  "properties": {
+    "invoice_number": {
+      "type": "string",
+      "description": "Sequential invoice number, e.g. #0001"
+    },
+    "public_code": {
+      "type": "string",
+      "description": "Random code used in the customer invoice link"
+    },
+    "customer_id": {
+      "type": "string"
+    },
+    "customer_name": {
+      "type": "string"
+    },
+    "customer_phone": {
+      "type": "string"
+    },
+    "customer_address": {
+      "type": "string"
+    },
+    "items": {
+      "type": "array",
+      "description": "[{ outfit_type, name, quantity, unit_price, cloth_number, notes, measurement_id }]",
+      "items": {
+        "type": "object"
+      }
+    },
+    "issue_date": {
+      "type": "string"
+    },
+    "trial_date": {
+      "type": "string"
+    },
+    "delivery_date": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "Received",
+        "Cutting",
+        "Sewing",
+        "Trial",
+        "Ready",
+        "Delivered"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "yellow",
+        "pink",
+        "green",
+        "gray"
+      ]
+    },
+    "subtotal": {
+      "type": "number"
+    },
+    "tax_rate": {
+      "type": "number"
+    },
+    "total": {
+      "type": "number"
+    },
+    "amount_paid": {
+      "type": "number"
+    },
+    "balance": {
+      "type": "number"
+    },
+    "payment_status": {
+      "type": "string",
+      "enum": [
+        "Unpaid",
+        "Part-paid",
+        "Paid"
+      ],
+      "enumColors": [
+        "red",
+        "yellow",
+        "green"
+      ]
+    },
+    "notes": {
+      "type": "string"
+    },
+    "language": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "customer_name",
+    "total"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

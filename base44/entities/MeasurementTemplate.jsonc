@@ -1,0 +1,89 @@
+{
+  "type": "object",
+  "name": "MeasurementTemplate",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Template name, e.g. Men's Complete Kaftan"
+    },
+    "gender": {
+      "type": "string",
+      "enum": [
+        "Male",
+        "Female",
+        "Child"
+      ],
+      "enumColors": [
+        "blue",
+        "pink",
+        "yellow"
+      ]
+    },
+    "outfit_type": {
+      "type": "string",
+      "description": "Outfit type this template belongs to"
+    },
+    "sections": {
+      "type": "array",
+      "description": "Collapsible groups of fields: [{ name, fields: [{ key, label, type, options }] }]",
+      "items": {
+        "type": "object"
+      }
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

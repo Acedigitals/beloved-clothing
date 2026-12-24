@@ -1,0 +1,94 @@
+{
+  "type": "object",
+  "name": "Customer",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Customer full name"
+    },
+    "phone": {
+      "type": "string",
+      "description": "Phone / WhatsApp number"
+    },
+    "address": {
+      "type": "string",
+      "description": "Home or delivery address"
+    },
+    "gender": {
+      "type": "string",
+      "enum": [
+        "Male",
+        "Female",
+        "Child"
+      ],
+      "enumColors": [
+        "blue",
+        "pink",
+        "yellow"
+      ]
+    },
+    "notes": {
+      "type": "string",
+      "description": "Anything the tailor should remember"
+    },
+    "language": {
+      "type": "string",
+      "description": "Preferred language code, e.g. en, yo, ha, ig, fr"
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

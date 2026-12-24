@@ -1,0 +1,101 @@
+{
+  "type": "object",
+  "name": "Expense",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "What the money was spent on, e.g. Fabric for Mr Bola's agbada"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "Fabric",
+        "Thread & Trim",
+        "Tailor / Staff",
+        "Transport",
+        "Rent",
+        "Utilities",
+        "Other"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "green",
+        "orange",
+        "gray",
+        "yellow",
+        "pink"
+      ],
+      "default": "Fabric"
+    },
+    "amount": {
+      "type": "number",
+      "description": "Amount spent in Naira"
+    },
+    "spent_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Day the money was spent"
+    },
+    "note": {
+      "type": "string",
+      "description": "Anything to remember about this cost"
+    }
+  },
+  "required": [
+    "title",
+    "amount"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

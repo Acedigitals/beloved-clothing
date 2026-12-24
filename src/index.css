@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 213 62% 15%;
+    --card: 0 0% 100%;
+    --card-foreground: 213 62% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 213 62% 15%;
+    --primary: 211 68% 16%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 40 44% 96%;
+    --secondary-foreground: 211 68% 16%;
+    --muted: 210 25% 96%;
+    --muted-foreground: 213 15% 42%;
+    --accent: 45 68% 47%;
+    --accent-foreground: 211 68% 12%;
+    --destructive: 0 72% 46%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 213 25% 90%;
+    --input: 213 25% 88%;
+    --ring: 45 68% 47%;
+    --chart-1: 211 68% 26%;
+    --chart-2: 45 68% 52%;
+    --chart-3: 152 55% 38%;
+    --chart-4: 28 85% 55%;
+    --chart-5: 262 45% 52%;
+    --radius: 0.9rem;
+
+    --brand-navy: 211 68% 16%;
+    --brand-navy-deep: 213 72% 10%;
+    --brand-gold: 45 68% 47%;
+    --brand-gold-soft: 45 72% 92%;
+    --brand-cream: 40 44% 97%;
+    --paid: 152 60% 34%;
+    --part: 30 88% 46%;
+    --unpaid: 0 72% 46%;
+
+    --font-heading: "Fraunces", ui-serif, Georgia, serif;
+    --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Fraunces", ui-serif, Georgia, serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    --sidebar-background: 211 68% 14%;
+    --sidebar-foreground: 40 30% 96%;
+    --sidebar-primary: 45 68% 52%;
+    --sidebar-primary-foreground: 211 68% 12%;
+    --sidebar-accent: 211 55% 22%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 211 45% 26%;
+    --sidebar-ring: 45 68% 52%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    font-size: 16px;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-heading;
+    letter-spacing: -0.01em;
+  }
+
+  input, select, textarea, button {
+    font-family: inherit;
+  }
+}
+
+@layer components {
+  .card-soft {
+    @apply rounded-2xl border border-border/70 bg-white;
+    box-shadow: 0 10px 30px -18px hsl(var(--brand-navy) / 0.35);
+  }
+
+  .gold-rule {
+    background-image: linear-gradient(90deg, hsl(var(--brand-gold)) 0%, hsl(var(--brand-gold) / 0.15) 100%);
+  }
+
+  .navy-band {
+    background-image: radial-gradient(120% 120% at 0% 0%, hsl(211 68% 22%) 0%, hsl(var(--brand-navy-deep)) 65%);
+  }
+
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff !important; }
+  .print-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+}

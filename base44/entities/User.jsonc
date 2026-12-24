@@ -1,0 +1,25 @@
+{
+  "properties": {
+    "role": {
+      "type": "string",
+      "description": "The role of the user in the app",
+      "enum": [
+        "admin",
+        "user"
+      ]
+    },
+    "pin_salt": {
+      "type": "string",
+      "description": "Salt for the owner's app PIN"
+    },
+    "pin_hash": {
+      "type": "string",
+      "description": "Hashed owner PIN used to unlock the app"
+    }
+  },
+  "required": [
+    "role"
+  ],
+  "name": "User",
+  "type": "object"
+}
